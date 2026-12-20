@@ -16,6 +16,7 @@ window.__books['jepum'] = {
     window.__songs['7'],
     window.__songs['jepum-asu-no-yozora'],
     window.__songs['jepum-itte'],
-    window.__songs['jepum-sg']
+    window.__songs['jepum-sg'],
+    window.__songs['jepum-a-flame-of-the-heart']
   ]
 };
