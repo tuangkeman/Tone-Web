@@ -1,0 +1,269 @@
+
+===== books/jepum/index.js =====
+window.__books = window.__books || {};
+window.__books['jepum'] = {
+  id: 'jepum',
+  title: 'Jepum',
+  sub: 'klik untuk membuka',
+  accent: '#b11d25',
+  board: '#4c0b12',
+  coverCls: 'cover',
+  songs: [
+    window.__songs['jepum-theme-mitsuha'],
+    window.__songs['jepum-grand-escape'],
+    window.__songs['jepum-sparkle'],
+    window.__songs['jepum-tada-koe-hitotsu']
+  ]
+};
+
+
+===== books/jepum/jepum-sparkle.js =====
+window.__songs = window.__songs || {};
+window.__songs['jepum-sparkle'] = {
+  book: 'jepum',
+  name: "Sparkle",
+  artist: "RADWIMPS",
+  color: "#1e8ca1",
+  html: `<section class="song-src" data-song="2">
+<div class="song-head-src"><h1>Sparkle <small>by RADWIMPS</small></h1><p><span class="n two"><b>f</b><em>i</em></span> dua tangan bareng (kanan | kiri) <span class="n chord">sh</span> satu tangan bareng. Tanpa warna: tangan kanan saja, hijau: kiri saja.</p><p>Bagian 1 dari 3 (birama 1–59). Tempo 128 (♩.). Huruf besar/simbol = tuts hitam (Shift). Nada di bawah jangkauan keyboard dinaikkan satu oktaf. “—” = tahan. Tangan kiri di birama 26–59 aku baca dari gambar kecil: kalau ada yang fals, sebut nomor biramanya.</p></div>
+<div class="song-items-src">
+<h2 data-song="2">Intro: 1–4 dimainkan 2×; 5–8 lalu ulang 5–7, lompat ke 9</h2><div class="bar" data-song="2" data-bi="0"><span class="no">1</span><div><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>(</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>Y</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span></div></div><div class="bar" data-song="2" data-bi="1"><span class="no">2</span><div><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>0</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>u</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span></div></div><div class="bar" data-song="2" data-bi="2"><span class="no">3</span><div><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>Q</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>I</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span></div></div><div class="bar" data-song="2" data-bi="3"><span class="no">4</span><div><span class="beat"><span class="n two" data-d="1" data-hr="1" data-hl="6"><b>a</b><em>I</em></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>G</b></span></span><span class="beat"><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>a</b></span><span class="n one" data-d="1" data-hr="1" data-hl="0"><b>S</b></span><span class="n one" data-d="1" data-hr
+
+===== js/player.js =====
+/* ===== PUTAR OTOMATIS + AUTO-ZOOM + LOOP + TEMPO PER-BIRAMA (ALIRAN KONTINYU) ===== */
+const two = (n) => Array(n).fill(2);
+const P = {
+  A: two(6),
+  H: [6, 4, 4, 1, 1],
+  X: [1, 1, 1, 1, 4, 2, 1, 1, 1, 1, 2],
+  Y: [1, 1, 1, 1, 4, 2, 1, 1, 1, 1, 2],
+  Z: [1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1],
+  Q: [1, 1, 1, 1, 4, 4, 4, 0],
+  N: Array(6).fill(4 / 3),
+  R: [1, 1, 1, 1, 2, 2, 2, 2, 2, 2],
+  E: [1, 1, 2, 12],
+  F: two(8)
+};
+const T = [
+  [1, 1], 'A', 'H', 'A', 'H', 'A', 'H', 'A', 'A', [4, 4, 4, 4],
+  'X', 'Y', 'X', 'Z', 'X', 'Y', 'X', 'Q', 'F', [2, 2, 2, 2, 2, 2, 1, 1, 1, 1],
+  'F', 'F', [2, 2, 2, 2, 8, 4], [10, 1, 1],
+  'A', 'H', 'A', 'H', 'A', 'H', 'A', 'A',
+  'N', 'N', 'N', 'N', 'N', 'N', 'N', [4 / 3, 4 / 3, 4 / 3, .5, .5, 1, 6, 3],
+  'X', 'Y', 'X', 'Z', 'X', 'Q', 'Q', 'R', 'E', 'F', [4, 4],
+  'R', 'E', 'F', [4, 4, 4, 4]
+];
+
+function halt() {
+  if (!playing) return;
+  playing = false;
+  timers.forEach(clearTimeout);
+  timers = [];
+  Object.keys(held).filter((k) => k[0] === 'a').forEach((k) => up(k));
+  document.querySelectorAll('.now').forEach((e) => e.classList.remove('now'));
+  document.querySelectorAll('.playbar').forEach((e) => e.classList.remove('playbar'));
+  autoZoom = false;
+  if (!manualZoom) resetCam();
+  ui();
+}
+
+function planSong(songIdx, fromSpread = 0) {
+  const allBars = [...document.querySelectorAll(`#book .bar[data-song="${songIdx}"]`)]
+    .sort((a, b) => +a.dataset.bi - +b.dataset.bi);
+  let seq = allBars.map((_, i) => i);
+  if (curBook.id === 'jepum') {
+    if (songIdx === 0) seq = [...Array(22).keys(), 18, 19, 20, ...Array.from({ length: allBars.length - 22 }, (_, i) => i + 22)];
+    if (songIdx === 2) seq = [0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, ...Array.from({ length: allBars.length - 8 }, (_, i) => i + 8)];
+  }
+  let list = seq.map((bi) => ({ barEl: allBars[bi], bi, sp: +allBars[bi].dataset.sp })).filter((x) => x.barEl);
+  if (fromSpread > 0) {
+    const cut = list.findIndex((x) => x.sp >= fromSpread);
+    if (cut > 0) list = list.slice(cut);
+  }
+  return list;
+}
+
+function unitOf(songIdx, barEl) {
+  const spd = 100 / $('spd').value;
+  if (barEl && barEl.dataset.bpm) {
+    return (60000 / (+barEl.dataset.bpm * 4)) * spd;
+  }
+  if (curBook.id === 'classic') {
+    const sg = curBook.songs[songIdx];
+    return (60000 / ((sg && sg.bpm ? sg.bpm : 76) * 4)) * spd;
+  }
+  if (songIdx === 0) return (60000 / 62 / 4) * spd;
+  if (songIdx === 1) return (60000 / 146 / 4) * spd;
+  if (songIdx === 2) return (60000 / 384) * spd;
+  return (60000 / 520) * spd;
+}
+
+function auto(fromStart = false) {
+  if (!curBook || !spread) return;
+  const si = curSongIdx;
+  const seq = planSong(si, fromStart ? 0 : spread);
+  if (!seq.length) return;
+
+  timers.forEach(clearTimeout);
+  timers = [];
+  playing = true;
+  autoZoom = true;
+  ui();
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  let t = 350;
+  let curSp = spread;
+
+  if (seq[0].sp !== curSp) {
+    const target = seq[0].sp;
+    at(t, () => go(target, true));
+    curSp = target;
+    t += 1350;
+  } else {
+    requestAnimationFrame(() => focusBar(seq[0].barEl, true));
+  }
+
+  for (const item of seq) {
+    if (item.sp !== curSp) {
+      const nextSp = item.sp;
+      at(t, () => go(nextSp, true));
+      curSp = nextSp;
+      t += 1400;
+    }
+    const barEl = item.barEl;
+    const bi = item.bi;
+    const unit = unitOf(si, barEl);
+    at(t, () => {
+      document.querySelectorAll('.playbar').forEach((e) => e.classList.remove('playbar'));
+      barEl.classList.add('playbar');
+      focusBar(barEl);
+    });
+    const elems = [...barEl.querySelectorAll('.n,i')];
+    elems.forEach((el, k) => {
+      let d = 2;
+      if (el.dataset.d !== undefined) d = +el.dataset.d;
+      else if (curBook.id === 'jepum' && si === 0) {
+        const p = T[bi];
+        d = (typeof p === 'string' ? P[p] : p)[k] ?? 0;
+      }
+      if (el.matches('.n')) {
+        const hit = (c, hold, when) => at(when, () => {
+          const id = 'a' + uid++;
+          down(id, c);
+          at(hold, () => up(id));
+        });
+        const g = el.querySelector('sup');
+        if (g) hit(g.textContent, 80, t - 80);
+        for (const part of el.querySelectorAll('b, em')) {
+          const em = part.tagName === 'EM';
+          const hd = el.dataset.hr !== undefined ? +el.dataset[em ? 'hl' : 'hr'] : d;
+          for (const c of part.textContent) {
+            hit(c, Math.max(hd * unit * 0.95, el.dataset.hr !== undefined ? 120 : (em ? 900 : 150)), t);
+          }
+        }
+        at(t, () => {
+          el.classList.add('now');
+          at(Math.max(d * unit, 120), () => el.classList.remove('now'));
+        });
+      }
+      t += d * unit;
+    });
+  }
+  at(t + 750, () => {
+    if (playing && loopOn) auto(true);
+    else halt();
+  });
+}
+
+$('play').onclick = (e) => {
+  e.currentTarget.blur();
+  if (playing) halt();
+  else { stopLearn(); auto(false); }
+};
+
+
+===== js/audio.js =====
+/* ===== AUDIO SAMPLES & ENGINE ===== */
+window.SAMPLES={/*omitted*/};
+
+const $=i=>document.getElementById(i),
+L='1234567890qwertyuiopasdfghjklzxcvbnm',
+SH={1:'!',2:'@',4:'$',5:'%',6:'^',8:'*',9:'('},
+els={},live={},held={},sus=new Set(),buf={};
+
+let ac,out,wet,master,lp,pedal=false,spread=0,timers=[],playing=false,uid=0;
+let curBook=null,curSongIdx=0,leaves=[],learn=null,loopOn=false,hintOn=true,lastVol=75;
+let manualZoom=false,autoZoom=false,lastFocusBar=null,baseZoom=1;
+let openTimers=[],opening=false;
+
+function add(ch,midi,black,i){
+  const e=document.createElement('div');
+  e.className=black?'k':'w';e.textContent=ch;
+  if(black)e.style.left=(i+1)/36*100+'%';
+  $('keys').append(e);els[ch]={e,midi};
+  e.onpointerdown=v=>{v.preventDefault();down('p'+v.pointerId,ch)};
+}
+[...L].forEach((c,i)=>{
+  const n=36+Math.floor(i/7)*12+[0,2,4,5,7,9,11][i%7];
+  add(c,n,false,i);
+  if(i<35&&[0,1,3,4,5].includes(i%7))add(SH[c]||c.toUpperCase(),n+1,true,i);
+});
+
+function init(){
+  ac=new AudioContext({latencyHint:'interactive'});
+  out=ac.createGain();lp=ac.createBiquadFilter();lp.type='lowpass';
+  master=ac.createGain();wet=ac.createGain();
+  const lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.ratio.value=6;
+  const rv=ac.createConvolver(),n=ac.sampleRate*2,ir=ac.createBuffer(2,n,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=.3*(Math.random()*2-1-y);d[i]=y*(1-i/n)**3}}
+  rv.buffer=ir;
+  out.connect(lp);lp.connect(master);lp.connect(rv);rv.connect(wet);wet.connect(master);master.connect(lim);lim.connect(ac.destination);
+  for(const m in SAMPLES){
+    const u=Uint8Array.from(atob(SAMPLES[m]),c=>c.charCodeAt(0));
+    ac.decodeAudioData(u.buffer).then(b=>{
+      const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.004)i++;
+      buf[m]={b,off:Math.max(0,i/b.sampleRate-.003)};
+    });
+  }
+}
+
+function stop(ch,tau=$('len').value/100){
+  const v=live[ch];if(!v)return;
+  const t=ac.currentTime;v.g.gain.setTargetAtTime(0,t,tau);v.x.stop(t+tau*7);delete live[ch];
+}
+function play(ch){
+  ac.resume();stop(ch,.03);
+  const n=els[ch].midi,m=Object.keys(buf).sort((a,b)=>Math.abs(a-n)-Math.abs(b-n))[0];
+  if(!m)return;
+  const x=ac.createBufferSource(),g=ac.createGain();
+  x.buffer=buf[m].b;x.playbackRate.value=2**((n-m)/12);g.gain.value=.6+Math.random()*.05;
+  x.connect(g).connect(out);x.start(0,buf[m].off);live[ch]={g,x};
+}
+function down(id,ch){
+  if(!els[ch])return;
+  if(learn&&id[0]!=='a')learnHit(ch);
+  held[id]=ch;sus.delete(ch);play(ch);
+  const e=els[ch].e;e.classList.add('on');
+  const r=e.getBoundingClientRect();
+  const pr=$('piano').getBoundingClientRect();
+  const p=document.createElement('div');
+  p.className='spark';
+  p.style.left=(r.left+r.width/2)+'px';
+  p.style.top=(pr.top-64)+'px';
+  document.body.append(p);
+  p.animate([
+    {opacity:.95,transform:'translateY(6px) scaleY(.85)'},
+    {opacity:.85,transform:'translateY(-22px) scaleY(1.08)'},
+    {opacity:0,transform:'translateY(-86px) scaleY(.7)'}
+  ],{duration:580,easing:'cubic-bezier(.16,.84,.36,1)'}).onfinish=()=>p.remove();
+}
+function up(id){
+  const ch=held[id];if(!ch)return;delete held[id];
+  if(Object.values(held).includes(ch))return;
+  els[ch].e.classList.remove('on');pedal?sus.add(ch):stop(ch);
+}
+function setPedal(on){
+  pedal=on;$('sus-ind').classList.toggle('on',on);
+  if(!on){sus.forEach(c=>stop(c));sus.clear()}
+}
+
+init();
