@@ -13,6 +13,7 @@ window.__books['jepum'] = {
     window.__songs['jepum-tada-koe-hitotsu'],
     window.__songs['jepum-unravel'],
     window.__songs['jepum-lilac'],
-    window.__songs['7']
+    window.__songs['7'],
+    window.__songs['jepum-asu-no-yozora']
   ]
 };
