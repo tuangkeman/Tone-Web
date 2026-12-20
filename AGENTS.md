@@ -1,219 +1,143 @@
-# Tone Web — Project Structure & Reconstruction Guide
+# AGENT.md — Panduan Proyek Tone Web
 
-Dokumen ini membantu agen memahami arsitektur project tanpa harus membaca semua file sumber. Tujuan: mengurangi token yang dibutuhkan saat membaca/memodifikasi project.
+Dokumen ini menjadi acuan utama bagi agen atau pengembang yang memodifikasi, men-debug, atau menambahkan lagu ke proyek **Tone Web** (aplikasi piano web dengan tampilan rak buku 3D, paginator otomatis, Auto-Play, dan Mode Belajar).
 
-## 1. Struktur Folder
+---
 
-```
+## 1. Struktur Folder Proyek
+
+```text
 Tone-Web/
-├── index.html              ← Entry point. Muat CSS + semua JS dalam urutan tertentu.
-├── Tone-web.html           ← File asli (backup, tidak digunakan lagi)
-├── AGENTS.md               ← Dokumentasi ini
+├── index.html                          # Struktur rak buku, panel kontrol (#panel), piano (#piano), & urutan <script>
 ├── css/
-│   └── style.css           ← Semua CSS (diekstrak dari Tone-web.html baris 7-668)
+│   └── style.css                       # Gaya visual rak 3D, buku, notasi, tuts piano, & animasi spark
 ├── js/
-│   ├── audio.js            ← Audio engine: SAMPLES (5MB base64), AudioContext, tombol piano, play/stop/pedal
-│   ├── shelf.js            ← Rak buku: parallax mouse, animasi tarik buku 3D, fit()
-│   ├── book.js             ← Layout buku: buildBookLayout, mountBookDOM, pagination, halaman
-│   ├── player.js           ← Auto-play: planSong, unitOf, auto, halt, tempo per-birama
-│   ├── learn.js            ← Mode belajar: startLearn, learnSet, learnHit, showHints
-│   └── ui.js               ← Kontrol UI: layoutTabs, selectSong, go, syncSongToSpread, ui()
-├── books/
-│   ├── jepum/              ← Kategori "Jepum" (4 lagu)
-│   │   ├── index.js        ← Daftar buku + referensi ke file lagu (window.__books['jepum'])
-│   │   ├── jepum-theme-mitsuha.js
-│   │   ├── jepum-grand-escape.js
-│   │   ├── jepum-sparkle.js
-│   │   └── jepum-tada-koe-hitotsu.js
-│   └── classic/            ← Kategori "Classic" (3 lagu)
-│       ├── index.js
-│       ├── classic-mariage-damour.js
-│       ├── classic-ballade-no-1.js
-│       └── classic-piano-sonata-no-2.js
-└── .github/
+│   ├── audio.js                        # window.SAMPLES (base64), Web Audio engine, render tuts, & STATE GLOBAL
+│   ├── shelf.js                        # Parallax rak mengikuti kursor & animasi 3D tarik buku
+│   ├── book.js                         # Paginator (buildBookLayout), zoom kamera, mountBookDOM, showShelf
+│   ├── player.js                       # Auto-Play, planSong, unitOf (tempo per-birama), fallback ritme Mitsuha
+│   ├── learn.js                        # Mode Belajar (step-by-step), highlight hint, & auto-zoom
+│   ├── ui.js                           # Tab lagu, selectSong, sinkronisasi spread, ui(), & navigasi go()
+│   └── main.js                         # Ikon SVG, settings(), semua event listener (keyboard, pointer, klik), & showShelf()
+└── books/
+    ├── jepum/
+    │   ├── jepum-theme-mitsuha.js      # song index 0
+    │   ├── jepum-grand-escape.js       # song index 1
+    │   ├── jepum-sparkle.js            # song index 2
+    │   ├── jepum-tada-koe-hitotsu.js   # song index 3
+    │   ├── jepum-unravel.js            # song index 4 (baru, 36 birama, G minor)
+    │   └── index.js                    # Registrasi window.__books['jepum']
+    └── classic/
+        ├── classic-mariage-damour.js   # song index 0 (bpm default: 76)
+        ├── classic-ballade-no-1.js     # song index 1 (bpm default: 96)
+        ├── classic-piano-sonata-no-2.js# song index 2 (bpm default: 120)
+        └── index.js                    # Registrasi window.__books['classic']
 ```
 
-## 2. Urutan Muat Script (index.html)
+---
 
-Penting: `main.js` harus dimuat **terakhir** karena bergantung pada `window.__books` yang diisi oleh file buku.
+## 2. Urutan Muat `<script>` (Wajib Dipertahankan)
 
-```html
-<script src="js/audio.js"></script>      // 1. Audio engine + tombol piano
-<script src="js/shelf.js"></script>      // 2. Rak buku + animasi
-<script src="js/book.js"></script>       // 3. Layout buku + pagination
-<script src="js/player.js"></script>     // 4. Auto-play engine
-<script src="js/learn.js"></script>      // 5. Mode belajar
-<script src="js/ui.js"></script>         // 6. Kontrol UI + navigasi
-<!-- File lagu per kategori (urutan bebas, sebelum index buku) -->
-<script src="books/jepum/*.js"></script>
-<script src="books/jepum/index.js"></script>
-<script src="books/classic/*.js"></script>
-<script src="books/classic/index.js"></script>
-<script src="js/main.js"></script>       // 7. Inisialisasi akhir + BOOKS = window.__books
-```
+Di `index.html`, semua file menggunakan `<script>` klasik (bukan ES module) sehingga berbagi scope global. Urutan muat harus selalu:
 
-## 3. Tanggung Jawab Setiap File JS
+1. `js/audio.js` — mendefinisikan `$`, `L`, `SH`, `els`, `live`, `held`, `sus`, `buf`, serta **seluruh state global** (`ac`, `out`, `wet`, `master`, `lp`, `pedal`, `spread`, `timers`, `playing`, `uid`, `curBook`, `curSongIdx`, `leaves`, `learn`, `loopOn`, `hintOn`, `lastVol`, `manualZoom`, `autoZoom`, `lastFocusBar`, `baseZoom`, `openTimers`, `opening`).
+2. `js/shelf.js` — bergantung pada `$`, `curBook`, `opening`, `openTimers`.
+3. `js/book.js` — bergantung pada `window.__books`, `stageEl`, `bookCam`, `spread`, `curBook`.
+4. `js/player.js` — bergantung pada `curBook`, `playing`, `timers`, `down`, `up`, `focusBar`.
+5. `js/learn.js` — bergantung pada `learn`, `els`, `planSong`, `focusBar`.
+6. `js/ui.js` — bergantung pada `curBook`, `leaves`, `spread`, ikon SVG dari `main.js` saat runtime.
+7. Semua file lagu `books/<kategori>/<lagu>.js` **sebelum** `books/<kategori>/index.js`.
+8. `js/main.js` — dieksekusi terakhir; memasang listener `keydown`/`keyup`, `pointerup`/`pointercancel`, kontrol `#panel`, klik `.spine`, dan memanggil `showShelf()`.
 
-| File | Fungsi Utama | Digunakan Oleh |
-|------|-------------|----------------|
-| `audio.js` | `window.SAMPLES`, `init()`, `play(ch)`, `down(id,ch)`, `up(id)`, `setPedal(on)`, `stop(ch)` | Semua file yang butuh suara |
-| `shelf.js` | `animateShelf()`, `openBook(id, spineEl)`, `fit()`, `calcBookZoom()`, `setAccent()`, `clearOpenTimers()` | `main.js`, `book.js` |
-| `book.js` | `buildBookLayout(bookId)`, `mountBookDOM(id)`, `showShelf()`, `isZoomed()`, `focusBar()`, `resetCam()` | `main.js`, `ui.js`, `player.js`, `learn.js` |
-| `player.js` | `auto(fromStart)`, `planSong(songIdx, fromSpread)`, `unitOf(songIdx, barEl)`, `halt()` | `main.js`, `learn.js` |
-| `learn.js` | `startLearn()`, `stopLearn()`, `learnSet(i)`, `learnHit(ch)`, `showHints()`, `clearMarks()` | `main.js`, `ui.js` |
-| `ui.js` | `layoutTabs()`, `selectSong(idx, jump)`, `go(n, keep)`, `syncSongToSpread(sp)`, `ui()`, `barsOnSpread(sp)` | `main.js`, `book.js`, `learn.js`, `player.js` |
-| `main.js` | `BOOKS = window.__books`, event listeners (keydown, click, resize), `showShelf()` awal | Semua file |
+---
 
-## 4. Variabel Global Utama (didefinisikan di `main.js`)
+## 3. Daftar Buku & Lagu Terkini
 
-| Variabel | Tipe | Keterangan |
-|----------|------|------------|
-| `BOOKS` | object | `window.__books`, berisi semua kategori dan lagu |
-| `curBook` | object | Buku yang sedang dibuka (null jika di rak) |
-| `curSongIdx` | number | Index lagu aktif dalam `curBook.songs` |
-| `leaves` | array | Elemen `.leaf` (halaman buku) yang diurutkan |
-| `spread` | number | Spread saat ini (0 = buku tertutup) |
-| `learn` | object|null | State mode belajar (null jika tidak aktif) |
-| `loopOn`, `hintOn`, `manualZoom`, `autoZoom` | boolean | Toggle UI |
-| `playing` | boolean | Apakah lagu sedang diputar otomatis |
-| `held`, `live`, `sus` | object/Set | State tombol piano yang ditekan |
-| `buf` | object | Buffer audio yang sudah didekode |
-| `timers` | array | Timer auto-play (untuk dihentikan via `halt()`) |
+### Buku `jepum` (5 Lagu)
+| Index | ID (`window.__songs`) | Judul | Catatan |
+| :---: | --- | --- | --- |
+| `0` | `jepum-theme-mitsuha` | Theme Mitsuha | Menggunakan fallback ritme tabel `P`/`T` di `js/player.js` & pengulangan birama |
+| `1` | `jepum-grand-escape` | Grand Escape | Fallback tempo `146/4` jika birama tanpa `data-bpm` |
+| `2` | `jepum-sparkle` | Sparkle | Pengulangan intro di `planSong()`, fallback `384` |
+| `3` | `jepum-tada-koe-hitotsu` | Tada Koe Hitotsu | Fallback `520` |
+| `4` | `jepum-unravel` | Unravel | 36 birama, warna tab `#c9386b`, `data-bpm` dinamis (66 → 124 → 134–138 → 52 BPM) |
 
-## 5. Data Flow Utama
+### Buku `classic` (3 Lagu)
+| Index | ID (`window.__songs`) | Judul | BPM Default |
+| :---: | --- | --- | :---: |
+| `0` | `classic-mariage-damour` | Mariage d'Amour | `76` |
+| `1` | `classic-ballade-no-1` | Ballade No. 1 | `96` |
+| `2` | `classic-piano-sonata-no-2` | Piano Sonata No. 2 | `120` |
 
-```
-Klik spine di rak
-    → openBook(id, spineEl) [shelf.js]
-        → mountBookDOM(id) [book.js]
-            → buildBookLayout(id) [book.js]  ← baca window.__books[id].songs[].html
-            → render halaman + cover + tabs
-        → animasi tarik buku 3D [shelf.js]
-        → fit() [shelf.js]
+---
 
-Pilih lagu (tab / klik song-head)
-    → selectSong(idx, jump) [ui.js]
-        → go(targetSpread) [ui.js]  ← balik halaman
-        → layoutTabs(), highlightActiveSongHead()
+## 4. Konvensi Menambahkan Lagu Baru
 
-Putar otomatis (tombol play)
-    → auto(false) [player.js]
-        → planSong(songIdx, spread)  ← urutan birama lintas halaman
-        → per bar: go(nextSpread, true) [ui.js] jika pindah halaman
-        → focusBar(barEl) [book.js]  ← zoom kamera ke birama
-        → down('a'+id, ch) / up(id) [audio.js]  ← nyunyikan tombol
+1. **Buat file lagu** di `books/<kategori>/<kategori>-<slug>.js` dengan struktur:
+   ```js
+   window.__songs = window.__songs || {};
+   window.__songs['jepum-judul-lagu'] = {
+     book: 'jepum',
+     name: "Judul Lagu",
+     artist: "Nama Artis",
+     color: "#hexwarna",
+     html: `<section class="song-src" data-song="INDEX">
+       <div class="song-head-src"><h1>Judul Lagu <small>by Artis</small></h1><p>Keterangan...</p></div>
+       <div class="song-items-src">
+         <h2 data-song="INDEX">Intro</h2>
+         <div class="bar" data-song="INDEX" data-bi="0" data-bpm="120">
+           <span class="no">1</span>
+           <div>
+             <span class="beat">
+               <span class="n two" data-d="2" data-hr="2" data-hl="4"><b>J</b><em>(</em></span>
+               ...
+             </span>
+           </div>
+         </div>
+       </div>
+     </section>`
+   };
+   ```
+2. **Aturan Notasi & Ritme:**
+   * Setiap `.bar` wajib memiliki `data-song`, `data-bi` (urut mulai dari `0`), dan disarankan `data-bpm` eksplisit.
+   * Total `data-d` dalam 1 birama 4/4 standar = **`16`** (1 ketuk = 4 unit seperenambelas).
+   * Elemen not:
+     * `<span class="n one" ...><b>...</b></span>`: tangan kanan saja.
+     * `<span class="n one" ...><em>...</em></span>`: tangan kiri saja.
+     * `<span class="n two" ...><b>...</b><em>...</em></span>`: dua tangan bersamaan.
+     * `<span class="n chord" ...><b>...</b></span>`: akor satu tangan.
+     * `<i data-d="N">—</i>`: tanda diam (rest).
+   * `data-hr` = durasi tahan tangan kanan; `data-hl` = durasi tahan tangan kiri.
+3. **Pemetaan Tuts Keyboard Valid (61 tuts, MIDI 36–96):**
+   * Putih (`L`): `1234567890qwertyuiopasdfghjklzxcvbnm`
+   * Hitam (`SH` / Shift): `!@$%^*(` dan huruf kapital (`Q W E T Y I O P S D G H J L Z C V B` dst.)
+   * Selalu validasi karakter tuts agar tidak ada karakter liar yang gagal berbunyi di `els[ch]`.
+4. **Daftarkan di `books/<kategori>/index.js`** (tambahkan `window.__songs['...']` ke array `songs`).
+5. **Daftarkan di `index.html`**:
+   * Tambahkan `<script src="books/<kategori>/<file>.js"></script>` sebelum `books/<kategori>/index.js`.
+   * Perbarui jumlah lagu (`title` dan `.spine-sub`) serta `<i style="background:#...">` di `.spine-peeks` pada punggung buku terkait.
 
-Mode belajar
-    → startLearn() [learn.js]
-        → learnSet(i) [learn.js]  ← go(st.sp, true) jika pindah halaman
-        → learnHit(ch) [learn.js]  ← validasi tombol yang ditekan user
-```
+---
 
-## 6. Cara Menambah Lagu Baru (Tanpa Sentuh Kode Inti)
+## 5. Aturan Kritis & Riwayat Bug yang Sudah Diperbaiki
 
-### Langkah 1: Buat file lagu di folder kategori
+Jangan sampai hal-hal berikut terulang saat melakukan refactor atau edit otomatis:
 
-Contoh: `books/jepum/lagu-baru.js`
-
-```js
-window.__songs = window.__songs || {};
-window.__songs['jepum-lagu-baru'] = {
-  book: 'jepum',
-  name: 'Nama Lagu',
-  artist: 'Nama Penyanyi',
-  color: '#hexwarna',
-  html: `<section class="song-src" data-song="0">
-    <div class="song-head-src">
-      <h1>Nama Lagu <small>by Penyanyi</small></h1>
-      <p>Petunjuk permainan...</p>
-    </div>
-    <div class="song-items-src">
-      <h2 data-song="0">Bagian A</h2>
-      <div class="bar" data-song="0" data-bi="0">
-        <span class="no">1</span>
-        <div>
-          <span class="beat"><span class="n two"><b>f</b><em>i</em></span></span>
-        </div>
-      </div>
-      <!-- lebih banyak .bar -->
-    </div>
-  </section>`
-};
-```
-
-### Langkah 2: Register di `books/<kategori>/index.js`
-
-```js
-window.__books = window.__books || {};
-window.__books['jepum'] = {
-  id: 'jepum',
-  title: 'Jepum',
-  sub: 'klik untuk membuka',
-  accent: '#b11d25',
-  board: '#4c0b12',
-  coverCls: 'cover',
-  songs: [
-    window.__songs['jepum-theme-mitsuha'],
-    window.__songs['jepum-grand-escape'],
-    window.__songs['jepum-sparkle'],
-    window.__songs['jepum-tada-koe-hitotsu'],
-    window.__songs['jepum-lagu-baru']   // ← tambahkan di sini
-  ]
-};
-```
-
-### Langkah 3: Tambah `<script>` di `index.html`
-
-```html
-<script src="books/jepum/lagu-baru.js"></script>
-<script src="books/jepum/index.js"></script>
-```
-
-### Langkah 4 (opsional): Tambah slot buku di rak di `index.html`
-
-Jika kategori baru, tambah `<div class="book-slot">` dengan `<button class="spine" data-book="kategori-baru">` di dalam `<div class="tier-main">` atau tier lain.
-
-## 7. Format Data Lagu (HTML di dalam file JS)
-
-Setiap lagu adalah `<section class="song-src">` dengan dua div anak:
-
-- `.song-head-src` → judul, artis, petunjuk (dijadikan `.song-head` di halaman)
-- `.song-items-src` → berisi `<h2>` (subjudul bagian) dan `<div class="bar">` (birama)
-
-Setiap `.bar` butuh atribut:
-- `data-song="<index>"` — index lagu dalam array `songs`
-- `data-bi="<index>"` — index birama dalam lagu
-- `data-bpm="<angka>"` (opsional) — tempo override per birama
-
-Setiap not di dalam `.bar`:
-- `<span class="n two"><b>f</b><em>i</em></span>` — `two` = dua tangan, `b` = tangan kanan, `em` = tangan kiri
-- `<span class="n chord">sh</span>` — akor (satu tangan bareng)
-- `<span class="n left">w</span>` — tangan kiri saja
-- `sup` di dalam `.n` — not hias (sentil)
-- `data-d`, `data-hr`, `data-hl` — durasi dan highlight per not
-
-## 8. Fungsi Kunci yang Paling Sering Dibaca
-
-Jika agen hanya perlu memahami alur utama, baca fungsi ini:
-
-1. `mountBookDOM(id)` di `book.js` — membangun DOM buku dari data lagu
-2. `selectSong(idx, jump)` di `ui.js` — memilih lagu dan pindah halaman
-3. `auto(fromStart)` di `player.js` — engine auto-play utama
-4. `openBook(id, spineEl)` di `shelf.js` — membuka buku dari rak
-5. `go(n, keep)` di `ui.js` — navigasi halaman (balik lembar)
-6. `buildBookLayout(bookId)` di `book.js` — pagination halaman buku
-
-## 9. Catatan Penting
-
-- `window.__books` diisi oleh `books/*/index.js`, lalu dibaca oleh `main.js` sebagai `BOOKS`.
-- `window.__songs` diisi oleh setiap file lagu individual, lalu direferensi oleh `books/*/index.js`.
-- File `audio.js` berisi `window.SAMPLES` yang sangat besar (~5MB base64). Jangan edit secara manual.
-- Semua file lolos diagnostics (tidak ada error/peringatan).
-- Project bisa dibuka langsung via `file://` (tidak perlu build step atau server).
-
-## 10. Perbaikan Bug (Reconstruction)
-
-- `book.js` `mountBookDOM`: properti tab berubah dari `x.c`/`x.n` → `x.color`/`x.name` (sesuai data `__songs`).
-- `ui.js` `ui()`: `sg.n` → `sg.name` untuk teks tombol play.
-- `player.js` `unitOf()`: `sg.bpm` ditangani via `Object.assign` di `books/classic/index.js` (bpm: 76, 96, 120).
-- `books/classic/index.js`: menambahkan `bpm` ke setiap lagu classic agar tempo per-birama benar.
+1. **Jangan ada tag `<script>` / `</script>` di dalam file `.js`** (khususnya `js/audio.js` di sekitar `window.SAMPLES={...};`). Satu `<script>` liar akan memicu `SyntaxError` dan melumpuhkan piano, parallax, dan klik buku sekaligus.
+2. **Jangan duplikasi deklarasi `let` global di `js/main.js`.** Semua variabel state (`curBook`, `curSongIdx`, `leaves`, `learn`, `loopOn`, `hintOn`, `lastVol`, `manualZoom`, `autoZoom`, `lastFocusBar`, `baseZoom`, `openTimers`, `opening`, `spread`) hanya boleh dideklarasikan satu kali di `js/audio.js`. Duplikasi `let` menyebabkan `js/main.js` batal dieksekusi sehingga:
+   * Tuts piano stuck berwarna kuning (listener `pointerup` tidak terpasang),
+   * Keyboard/keycaps tidak terdeteksi (listener `keydown`/`keyup` tidak terpasang),
+   * Klik buku `.spine` tidak merespons.
+3. **ID wajib di `#panel` (`index.html`):** `prev`, `next`, `play`, `learn`, `loop`, `zoom-btn`, `vol`, `vol-ico`, `rev`, `len`, `tone`, `spd`, `spd-val`, `hint-btn`, `sus-ind`. Kehilangan tombol seperti `id="next"` akan membuat `js/main.js` dan `ui()` crash.
+4. **Default slider `#panel` yang benar:**
+   * `#vol`: `min="0" max="100" value="75"`
+   * `#rev`: `min="0" max="60" value="16"`
+   * `#len`: `min="5" max="100" value="32"`
+   * `#tone`: `min="10" max="100" value="70"` (bukan `0`, karena `600 * 2**(0/20)` membuat filter lowpass mendem di 600 Hz)
+   * `#spd`: `min="40" max="150" value="100"`
+5. **Mode Belajar di `js/audio.js`:** fungsi `down(id, ch)` harus tetap memanggil:
+   ```js
+   if (learn && id[0] !== 'a') learnHit(ch);
+   ```
+6. **Pola ritme `P.Z` di `js/player.js`:** array `Z` memiliki **13 elemen** `[1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1]` (total 16 ketuk) untuk *Theme Mitsuha*.
+7. **Ukuran `js/audio.js` sangat besar (~5 MB)** karena berisi base64 sample Salamander Grand Piano. Saat melakukan patch otomatis, selalu strip sementara atau manipulasi hanya bagian setelah `const $=` dan buat cadangan `.bak`.
