@@ -647,3 +647,28 @@ small.cr{opacity:.42;font-size:10px}
   .leaf,#book,#book-cam,.tab,.spine,#shelf-view{transition:none}
   .n.cur,.n.hit,.n.hit::after{animation:none}
 }
+
+/* ===== TEMA BUKU INDONESIAN POP ===== */
+.spine-indonesian-pop{
+  width:52px;height:85%;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 3px,#00000008 3px 4px),
+    linear-gradient(90deg,#08271e 0%,#19664e 22%,#238265 38%,#134d3b 74%,#061d16 100%) !important;
+}
+.spine-indonesian-pop .spine-title{
+  font-size:13.5px;
+  letter-spacing:1.3px;
+}
+.cover-indonesian-pop,
+.cover.indonesian-pop,
+.pb-cover.indonesian-pop{
+  background:
+    repeating-linear-gradient(0deg,transparent 0 4px,#00000008 4px 5px),
+    linear-gradient(135deg,#228566,#14523f 52%,#08241b) !important;
+}
+.pb-back.indonesian-pop{
+  background:#09261d !important;
+}
+.pb-spine.indonesian-pop{
+  background:linear-gradient(90deg,#08271e,#1f785c 32%,#134d3b 75%,#061d16) !important;
+}
